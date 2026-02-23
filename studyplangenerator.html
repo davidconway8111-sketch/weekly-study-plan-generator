@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Plan Generator</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0 15px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            background: #007bff;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        table,
+        th,
+        td {
+            border: 1px solid #ddd;
+        }
+
+        th,
+        td {
+            padding: 10px;
+            text-align: center;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Study Plan Generator</h1>
+
+        <label>Select Class</label>
+        <select id="classSelect">
+            <option value="8">Class 8</option>
+            <option value="9">Class 9</option>
+            <option value="10">Class 10</option>
+            <option value="11">Class 11</option>
+            <option value="12">Class 12</option>
+        </select>
+
+        <label>Enter Subjects (comma separated)</label>
+        <input type="text" id="subjects" placeholder="Math, Science, English">
+
+        <label>Study Hours Per Day</label>
+        <input type="number" id="hours" placeholder="2">
+
+        <button onclick="generatePlan()">Generate Plan</button>
+        <button onclick="resetPlan()">Reset</button>
+
+        <div id="result"></div>
+
+        <footer>
+            For complete study materials and guides visit
+            <a href="https://guideplus.in/" target="_blank">GuidePlus.in</a>
+        </footer>
+    </div>
+
+    <script>
+        function generatePlan() {
+            let subjectsInput = document.getElementById("subjects").value;
+            let hours = document.getElementById("hours").value;
+            let resultDiv = document.getElementById("result");
+
+            if (subjectsInput === "" || hours === "") {
+                alert("Please fill all fields");
+                return;
+            }
+
+            let subjects = subjectsInput.split(",").map(s => s.trim());
+            let days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+            let table = "<table><tr><th>Day</th><th>Subject</th><th>Hours</th></tr>";
+
+            for (let i = 0; i < days.length; i++) {
+                let subject = subjects[i % subjects.length];
+                table += "<tr>";
+                table += "<td>" + days[i] + "</td>";
+                table += "<td>" + subject + "</td>";
+                table += "<td>" + hours + "</td>";
+                table += "</tr>";
+            }
+
+            table += "</table>";
+
+            resultDiv.innerHTML = table;
+
+            localStorage.setItem("studyPlan", table);
+        }
+
+        function resetPlan() {
+            document.getElementById("subjects").value = "";
+            document.getElementById("hours").value = "";
+            document.getElementById("result").innerHTML = "";
+            localStorage.removeItem("studyPlan");
+        }
+
+        window.onload = function () {
+            let savedPlan = localStorage.getItem("studyPlan");
+            if (savedPlan) {
+                document.getElementById("result").innerHTML = savedPlan;
+            }
+        }
+    </script>
+
+</body>
+
+</html>
